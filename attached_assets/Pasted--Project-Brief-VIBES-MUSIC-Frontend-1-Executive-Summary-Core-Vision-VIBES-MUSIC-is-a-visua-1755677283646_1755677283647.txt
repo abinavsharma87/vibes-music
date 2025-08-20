@@ -1,0 +1,163 @@
+## Project Brief: VIBES MUSIC - Frontend
+
+1. Executive Summary & Core Vision
+
+VIBES MUSIC is a visually immersive, modern web music player designed for a seamless experience on any device. The user interface will be built on a dark theme, heavily featuring glassmorphism (blurred, semi-transparent elements) and a unique, animated liquid orb background to create a dynamic and moody atmosphere. The core user experience will revolve around a persistent global player, ensuring uninterrupted music playback while navigating the application.
+
+Primary Technologies: React.js
+
+2. Global UI Components & State Management
+
+A. Global State
+
+The application requires a global state management solution (like Redux Toolkit or Zustand) to track the following across all pages:
+
+
+
+currentSong: The object for the song currently playing or paused.
+
+isPlaying: A boolean (true/false).
+
+playQueue: An array of song objects to be played next.
+
+volume: A number from 0 to 1.
+
+userSession: Information about the logged-in user (or guest status).
+
+B. MainLayout Component
+
+All pages (except the initial Home/Landing Page) will be wrapped in a MainLayout component.
+
+
+
+Background: This component renders the animated liquid orb background. The effect should be created by at least six large, multi-colored divs with radial-gradient backgrounds, animated slowly and randomly with CSS transform properties. A strong CSS filter: blur(80px) on the container will create the seamless, liquid blending effect.
+
+Glassmorphism: The main content area on top of this background will have a backdrop-filter: blur(20px) and a semi-transparent background color to create the frosted glass effect.
+
+C. PersistentPlayer Component
+
+A player bar must always be visible at the bottom of the screen once the first song has been played.
+
+
+
+Content: It will display the current song's thumbnail, title, artist, a 'love' button, and playback controls (play/pause, next/previous).
+
+Functionality: Clicking on this bar (specifically the song info area) will navigate the user to the full-screen "Player View."
+
+D. Navigation Component
+
+Mobile (screens < 768px): A bottom navigation bar with icons for [Player, Search, Trending, Profile].
+
+Desktop (screens >= 768px): The bottom bar is hidden and replaced by a vertical sidebar on the left with the same navigation options.
+
+3. Page Specifications
+
+A. Home (Landing) Page
+
+Vision: A stunning, cinematic entry point.
+
+Background: A high-resolution, subtly moving 4K video, similar in feel to the labs.google/flow website.
+
+Content:
+
+The "VIBES" brand name in a large, elegant font, centered.
+
+Prominent "Login" and "Register" buttons.
+
+A primary "Enter Site" button below the name.
+
+Below the fold, a gallery showcasing featured artists or playlists, visually similar to the Flow website's style.
+
+B. Player View (Now Playing Screen)
+
+Layout: Uses the MainLayout component. This view provides a detailed look at the currentSong from the global state.
+
+Components:
+
+Album Art: Large, high-resolution, centered album art.
+
+Track Info: Song title and artist name displayed prominently below the art.
+
+Controls:
+
+A full song progress/scrub bar.
+
+Large Play/Pause, Next, and Previous buttons.
+
+Toggle buttons for Shuffle and Repeat.
+
+A "Love" button to add/remove the song from favorites.
+
+Volume control slider.
+
+C. Search Page
+
+Layout: Uses the MainLayout component.
+
+Functionality:
+
+A prominent, centered search bar at the top.
+
+As the user types, results appear below. When the user stops typing, the full results list is displayed.
+
+Search results should be presented in a "Wheel Picker" style list, where items scale up and lose their blur as they scroll into the center focus area.
+
+Each search result item must show the song title, artist, and options for: Play Now, Play Next (adds to queue), and Save (adds to a "Saved Songs" playlist).
+
+D. Trending Page
+
+Layout: Uses the MainLayout component.
+
+Content:
+
+Two distinct sections: "Trending This Month" and "All-Time Favorites."
+
+Songs will be displayed in a ranked list or a visually appealing card grid.
+
+Each item should have a "cool arrival animation" as it scrolls into view (e.g., a gentle fade-in and slide-up).
+
+E. Profile Page
+
+Layout: Uses the MainLayout component.
+
+Content:
+
+User Header: Profile picture, username, and total songs played stat.
+
+Lists: Separate, scrollable sections for "Recently Played" and "Favorite Songs." An additional "Downloads" section will be visible only for Admin/Premium users.
+
+Personalized Suggestions: A section titled "Based On Your Vibe" that suggests new songs based on the user's listening history.
+
+Actions: Buttons for "Share Profile" and "Settings."
+
+4. Core Feature: Page Transitions
+
+Effect: A smooth, full-screen liquid ripple page transition, visually identical to the effect on the dark.netflix.io website.
+
+Implementation: This should be implemented using a lightweight WebGL JavaScript library like curtains.js or gl-transitions.
+
+Behavior:
+
+When a user clicks any internal navigation link, the default browser navigation is prevented.
+
+The liquid ripple animation starts from the point of the click, covering the screen over approximately 1.5 seconds.
+
+The new page's content is revealed as the animation completes.
+
+The URL is updated to reflect the new page.
+
+5. Micro-interactions & User Feedback
+
+Hover States: All interactive elements (buttons, links, list items) must have a subtle visual response on hover, such as a soft glow or slight scale increase.
+
+Loading States: When data is being fetched (e.g., search results), display an elegant loading spinner or a pulsing skeleton screen that matches the UI aesthetic. The play button should show a spinner when a song is buffering.
+
+Feedback Toasts: When a user performs an action (e.g., clicks 'love', adds to queue), a small, non-intrusive notification ("toast") should appear briefly at the bottom of the screen to confirm the action (e.g., "Added to Favorites").
+
+6. Edge Cases & Empty States
+
+Search: If a search yields no results, display a clear message: "We couldn't find a match. Try searching for another artist or song."
+
+Favorites/Downloads: If a user has no songs in their Favorites or Downloads, display a message encouraging them to explore and add songs.
+
+Errors: If a song fails to load, display a "Failed to play song" message in the player and automatically skip to the next track in the queue.
